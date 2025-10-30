@@ -2,7 +2,11 @@ package com.inventory.order.presentation;
 
 import com.inventory.order.application.OrderService;
 import com.inventory.order.presentation.request.CreateOrderRequest;
+import com.inventory.order.presentation.request.ItemDto;
 import com.inventory.order.presentation.response.CreateOrderResponse;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,7 +22,8 @@ public class OrderController {
 
   @PostMapping
   public ResponseEntity<CreateOrderResponse> createOrder(@RequestBody CreateOrderRequest req) {
-
-    return ResponseEntity.ok(CreateOrderResponse.success());
+    Map<String, Integer> itemMap = req.items().stream()
+        .collect(Collectors.toMap(ItemDto::productId, ItemDto::quantity));
+    return ResponseEntity.ok(orderService.createOrder(itemMap));
   }
 }

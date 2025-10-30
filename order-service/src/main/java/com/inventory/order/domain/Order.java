@@ -31,4 +31,8 @@ public class Order {
   @Column(name = "amount", nullable = false)
   private Integer amount;
 
+  public static Order of(Integer amount) {
+    return Order.builder().amount(amount).build();
+  }
+
 }

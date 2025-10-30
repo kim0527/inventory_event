@@ -1,4 +1,8 @@
 package com.inventory.order.presentation.request;
 
-public record CreateOrderRequest() {
+import java.util.List;
+
+public record CreateOrderRequest(
+    List<ItemDto> items
+) {
 }
