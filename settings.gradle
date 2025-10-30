@@ -1,1 +1,6 @@
 rootProject.name = 'inventory_event'
+
+include 'eureka-server'
+include 'gateway-server'
+include 'order-service'
+include 'product-service'
