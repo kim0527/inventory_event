@@ -1,4 +1,4 @@
-package com.inventory.orderservice;
+package com.inventory.order;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
