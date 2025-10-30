@@ -1,6 +1,8 @@
 package com.inventory.product.domain;
 
+import com.inventory.product.domain.vo.Stock;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import java.sql.Types;
@@ -28,7 +30,13 @@ public class Product {
   @Column(length = 36, name = "name", nullable = false)
   private String name;
 
-  @Column(name = "stock", nullable = false)
-  private Integer stock;
+  @Embedded
+  private Stock stock;
 
+  public static Product of(String name, Integer quantity) {
+    return Product.builder()
+        .name(name)
+        .stock(new Stock(quantity))
+        .build();
+  }
 }
