@@ -28,9 +28,6 @@ public class Order {
   @Column(length = 36, name = "order_id", nullable = false, unique = true)
   private UUID id;
 
-  @Column(length = 36, name = "product_id", nullable = false)
-  private UUID productId;
-
   @Column(name = "amount", nullable = false)
   private Integer amount;
 

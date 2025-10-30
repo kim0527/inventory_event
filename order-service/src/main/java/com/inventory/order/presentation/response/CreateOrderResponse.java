@@ -1,4 +1,4 @@
-package com.inventory.order.presentation.dto;
+package com.inventory.order.presentation.response;
 
 public record CreateOrderResponse(
     boolean response,

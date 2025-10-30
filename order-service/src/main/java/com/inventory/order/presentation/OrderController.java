@@ -1,8 +1,8 @@
 package com.inventory.order.presentation;
 
 import com.inventory.order.application.OrderService;
-import com.inventory.order.presentation.dto.CreateOrderRequest;
-import com.inventory.order.presentation.dto.CreateOrderResponse;
+import com.inventory.order.presentation.request.CreateOrderRequest;
+import com.inventory.order.presentation.response.CreateOrderResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
