@@ -26,6 +26,9 @@ dependencies {
 
     // Mysql
     runtimeOnly 'com.mysql:mysql-connector-j'
+
+    //Redisson
+    implementation 'org.redisson:redisson-spring-boot-starter:3.27.0'
 }
 
 ext {
