@@ -36,7 +36,6 @@ public class ProductService {
       stockRequestMap.forEach((productId, amount) -> {
         Product product = findProduct(productId);
         product.getStock().decrease(amount);
-        productRepository.save(product);
       });
     } catch (ProductLockException e) {
       log.warn("락 획득 실패: {}", e.getMessage());

@@ -26,6 +26,9 @@ dependencies {
 
 	// Mysql
 	runtimeOnly 'com.mysql:mysql-connector-j'
+
+	// 테스트 코드 관련
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 ext {
