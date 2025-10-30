@@ -3,7 +3,7 @@ package com.inventory.product.application;
 import com.inventory.product.application.event.ProductUnlockEvent;
 import com.inventory.product.application.exception.InvalidProductIdException;
 import com.inventory.product.application.exception.ProductLockException;
-import com.inventory.product.application.exception.StockNotAvailableException;
+import com.inventory.product.application.exception.InvalidStockException;
 import com.inventory.product.application.mapper.ProductDtoMapper;
 import com.inventory.product.domain.Product;
 import com.inventory.product.persistence.repository.ProductRepository;
@@ -44,7 +44,7 @@ public class ProductService {
     } catch (InvalidProductIdException e) {
       log.warn("존재하지 않는 상품 ID: {}", e.getMessage());
       return Boolean.FALSE;
-    } catch (StockNotAvailableException e) {
+    } catch (InvalidStockException e) {
       log.warn("재고 부족: {}", e.getMessage());
       return Boolean.FALSE;
     }
