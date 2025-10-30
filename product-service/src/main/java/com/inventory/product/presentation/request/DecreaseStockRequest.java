@@ -1,8 +1,9 @@
 package com.inventory.product.presentation.request;
 
-import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 public record DecreaseStockRequest(
-    List<StockRequest> stockRequests
+    Map<String,Integer> stockRequestMap
 ) {
 }
